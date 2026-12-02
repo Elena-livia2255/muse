@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muse Boards</title>
+<link rel="stylesheet" href="muse.css">
+</head>
+<body>
+<div id="app" data-host="indesign">
+  <header id="hostbar">
+    <div class="hb-left">
+      <span class="hb-badge" id="hbBadge">Id</span>
+      <strong id="hbName">Adobe InDesign</strong>
+      <nav id="hbMenu"></nav>
+    </div>
+    <div class="hb-right">
+      <span class="hb-note">Prototype · simulate Muse inside</span>
+      <select id="hostSel" aria-label="Host application"></select>
+    </div>
+  </header>
+
+  <div id="hostMain">
+    <aside id="tools" title="Host application tools (not part of Muse)"></aside>
+
+    <section id="workspace">
+      <div id="hostToolbar">
+        <span id="docName"></span>
+        <span class="sp"></span>
+        <button id="btnInsert" class="hbtn">Insert image…</button>
+        <div class="menuwrap"><button id="btnSamples" class="hbtn">Sample images ▾</button><div id="sampleMenu" class="menu" hidden></div></div>
+        <span class="vsep"></span>
+        <button id="btnUndo" class="hbtn" title="Undo (Ctrl/Cmd+Z)">↶ Undo</button>
+        <button id="btnRedo" class="hbtn" title="Redo (Shift+Ctrl/Cmd+Z)">↷ Redo</button>
+        <input type="file" id="fileIn" accept="image/*" multiple hidden>
+      </div>
+
+      <div id="canvasWrap">
+        <div id="canvasTop">
+          <button id="btnShuffle" class="shuffle" title="Rearrange existing elements only — nothing is added, removed or cropped (S)"><span class="ico">⤮</span> Shuffle</button>
+          <button id="btnLayouts" class="ghostbtn">Layout directions</button>
+          <button id="btnRmBg" class="ghostbtn" hidden title="Take the backdrop off the page">Remove backdrop</button>
+        </div>
+        <div id="banner" hidden></div>
+        <div id="boardHolder"><div id="board">
+          <div id="bgLayer"></div>
+          <div id="els"></div>
+          <div id="selBox"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i><i class="rotline"></i><i data-h="rot" class="rot"></i></div>
+          <div id="emptyHint"><b>Your page is empty</b><span>Drop images here, use <em>Insert image…</em>, or load sample images.<br>Muse analyses what you place — it never alters or adds anything on its own.</span></div>
+        </div></div>
+        <div id="dropVeil">Drop images to place on the page</div>
+      </div>
+
+      <div id="selBar" hidden></div>
+      <div id="statusBar"><span id="stLeft"></span><span id="stRight"></span></div>
+    </section>
+
+    <aside id="muse">
+      <div id="mHead">
+        <div class="logo"><span>✦</span> Muse Boards</div>
+        <select id="projSel" aria-label="Project"></select>
+        <button id="projNew" title="New project">＋</button>
+        <button id="projMenu" title="Rename / delete project">⋯</button>
+        <button id="mClose" title="Hide Muse">✕</button>
+      </div>
+
+      <div id="ctx">
+        <div id="discBar">
+          <div class="dlabel" id="discLabel">Discipline</div>
+          <div id="disc" role="radiogroup" aria-labelledby="discLabel"></div>
+          <small id="discNote"></small>
+        </div>
+        <div id="topicBar" hidden>
+          <div class="dlabel" id="topicLabel">Topic</div>
+          <div id="topics" role="group" aria-labelledby="topicLabel"></div>
+          <small id="topicNote"></small>
+        </div>
+        <details id="ctxD">
+          <summary><span>Context</span><em id="ctxSum"></em></summary>
+          <div class="ctx-row">
+            <label>Learn from</label>
+            <div class="seg" id="refSeg">
+              <button data-ref="originals">Original images</button>
+              <button data-ref="board">Entire mood board</button>
+              <button data-ref="selected">Selected</button>
+            </div>
+            <small id="refNote"></small>
+          </div>
+          <div class="ctx-row">
+            <label for="vibe">Describe the vibe <span class="opt">optional</span></label>
+            <textarea id="vibe" rows="2" placeholder="e.g. quiet luxury, sun-bleached linen, slow Sunday morning light…"></textarea>
+            <div id="vibeChips"></div>
+          </div>
+        </details>
+        <div id="staleChip" hidden><span>Your board or selection changed.</span><button id="btnRefresh">Update suggestions</button></div>
+      </div>
+
+      <div id="mMain">
+        <nav id="rail"></nav>
+        <div id="tabBody"></div>
+      </div>
+      <div id="rcDock" hidden></div>
+      <div id="mFoot"><span id="extNote"></span><b>You stay in control</b> — Muse only suggests.</div>
+    </aside>
+    <button id="launcher" title="Open Muse" hidden>✦</button>
+  </div>
+</div>
+
+<div id="modal" hidden><div class="mbox"><h3 id="mTitle"></h3><div id="mBody"></div><div class="mbtns"></div></div></div>
+<div id="toasts"></div>
+<datalist id="vocabList"></datalist>
+
+<script src="engine.js"></script>
+<script src="photos.js"></script>
+<script src="topics-sport.js"></script>
+<script src="themes.js"></script>
+<script src="details.js"></script>
+<script src="objects-drawn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

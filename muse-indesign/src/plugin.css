@@ -1,0 +1,60 @@
+/* Muse for InDesign: the panel fills InDesign's panel window. The simulated host (menu bar, tools, canvas) is not needed:
+   InDesign is the host and the open spread is the board. */
+body.plugin{background:var(--paper)}
+body.plugin #app{display:block;height:100vh}
+body.plugin #hostbar,body.plugin #tools,body.plugin #workspace,body.plugin #launcher{display:none!important}
+body.plugin #hostMain{display:block;height:100vh;position:relative}
+body.plugin #muse{position:relative;display:flex;flex-direction:column;width:100%;height:100vh;margin:0;border:0;box-shadow:none;transition:none}
+body.plugin #projNew,body.plugin #projMenu,body.plugin #mClose{display:none}
+body.plugin #projSel{pointer-events:none;-webkit-appearance:none;appearance:none;background:none;border:0;font-weight:600;padding:0;flex:1;min-width:0}
+
+/* the bar under the title: Shuffle is always one click away */
+#pbar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
+#pbar .shuffle{padding:8px 18px;font-size:14px}
+#pbar .ghostbtn{padding:7px 13px;box-shadow:none}
+#pbar .pstat{flex:1;min-width:130px;font-size:11px;line-height:1.35;color:var(--mute)}
+#pbar .pstat b{color:var(--ink)}
+#pbar button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+#pbanner{display:flex;gap:8px;align-items:center;padding:7px 12px;background:#1d1b19;color:#fff;font-size:12px}
+#pbanner[hidden]{display:none}
+#pbanner span{flex:1}
+#pbanner button{background:#fff;color:#111;border:0;border-radius:7px;padding:4px 10px;font-weight:600}
+#pbanner button.pri{background:var(--accent);color:#fff}
+
+/* layout thumbnails follow the shape of the page */
+body.plugin .lthumb{aspect-ratio:var(--arn,1.5)}
+body.plugin .lthumb .mini{height:calc(1200px / var(--arn,1.5))}
+
+/* connection status: the dot in the top bar, and the check at the top of the Me tab */
+#pbar .pstat{cursor:pointer}
+#pbar .pstat:hover{color:var(--ink)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:#b9b3a8}
+.dot.ok{background:#2f9e5b}
+.dot.bad{background:#d64545}
+.pl-conn{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;user-select:text;-webkit-user-select:text}
+.pl-conn .chk{margin:2px 0}
+.pl-conn .g{color:#2f9e5b;font-weight:700}
+.pl-conn .r{color:#d64545;font-weight:700}
+.pl-conn .sub{margin:5px 0 0;font-size:11px;color:var(--mute)}
+.pl-conn .notes{color:#8a5a00}
+.pl-sep{border:0;border-top:1px solid var(--line);margin:14px 0 10px}
+
+/* InDesign's panel engine (Chromium 88) cannot open the dot-named system fonts that macOS offers as a fallback for symbols: its log shows
+   ".AppleSDGothicNeoI-Regular" requests that come back as Times New Roman, which has none of the icons. Naming fonts that exist on every Mac
+   (and open fine by name) gives the tab icons, arrows, ticks and hearts a font to come from. */
+:root{--sans:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple Symbols","Zapf Dingbats","Arial Unicode MS",Menlo,"Apple Color Emoji","Segoe UI Symbol","Segoe UI Emoji",sans-serif}
+
+/* Windows draws thick, always-visible scrollbars; give the panel's lists slim ones like the Mac's */
+body.plugin.win ::-webkit-scrollbar{width:10px;height:10px}
+body.plugin.win ::-webkit-scrollbar-track{background:transparent}
+body.plugin.win ::-webkit-scrollbar-thumb{background:#cfc8bc;border-radius:6px;border:2px solid transparent;background-clip:content-box}
+body.plugin.win ::-webkit-scrollbar-thumb:hover{background:#b3ab9e;border:2px solid transparent;background-clip:content-box}
+
+/* the Details tab: frames and "Embellish" */
+.embox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 12px}
+.embox h4{margin:0 0 4px;font-size:13px}
+.embox h5{margin:10px 0 5px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.embox .sub{margin:4px 0 8px;font-size:11.5px;line-height:1.45}
+.embox .row{display:flex;flex-wrap:wrap;gap:6px}
+.embox .frs .mini-btn{flex:1 1 44%}
+.embox .linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}

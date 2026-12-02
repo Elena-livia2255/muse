@@ -1,0 +1,34 @@
+/* Muse for Chrome and Edge: the side panel is Muse's own screens, full height. The simulated host application of the web prototype
+   (menu bar, tools, page) is not needed: the page you design on is the tab next to the panel. */
+html.ext,html.ext body{height:100%;overflow:hidden;background:var(--paper)}
+html.ext #app{display:block;height:100vh}
+html.ext #hostbar,html.ext #tools,html.ext #workspace,html.ext #launcher{display:none!important}
+html.ext #hostMain{display:block;height:100vh;position:relative}
+html.ext #muse{position:relative;display:flex;flex-direction:column;width:100%;height:100vh;margin:0;border:0;box-shadow:none;transition:none}
+html.ext #mClose{display:none}
+html.ext #refSeg button[data-ref="selected"]{display:none}
+html.ext #toasts{bottom:56px}
+
+/* your board: the pictures Muse learns from */
+#xrefs{background:#fff;border-bottom:1px solid var(--line);padding:8px 12px 9px}
+#xrefs .xr-head{display:flex;align-items:baseline;gap:8px;font-size:12px}
+#xrefs .xr-head .opt{font-size:11px;color:var(--mute)}
+#xrefs .xr-row{display:flex;gap:6px;overflow-x:auto;padding:7px 0 6px;min-height:46px;align-items:center}
+#xrefs .xr-t{position:relative;flex:none;width:46px;height:46px;border-radius:8px;overflow:hidden;border:1px solid var(--line2);background:#f3f0ea}
+#xrefs .xr-t.page{outline:2px solid var(--accent);outline-offset:-2px}
+#xrefs .xr-t img{width:100%;height:100%;object-fit:cover;display:block}
+#xrefs .xr-t button{position:absolute;top:2px;right:2px;width:17px;height:17px;border-radius:50%;border:0;background:rgba(20,18,16,.72);color:#fff;font-size:11px;line-height:17px;padding:0;cursor:pointer;opacity:0;transition:opacity .15s}
+#xrefs .xr-t:hover button,#xrefs .xr-t button:focus-visible{opacity:1}
+#xrefs .xr-empty{font-size:11.5px;color:var(--mute)}
+#xrefs .xr-btns{display:flex;gap:6px;flex-wrap:wrap}
+#xrefs .xr-note{display:block;margin-top:5px;font-size:10.5px;color:var(--mute)}
+html.xdrag #xrefs{background:var(--accent-s);box-shadow:inset 0 0 0 2px var(--accent)}
+
+/* cards: Copy, Download; previews can be dragged into the page */
+html.ext .card .prev[draggable="true"]{cursor:grab}
+html.ext .xhow{line-height:1.6}
+
+/* a problem, said plainly */
+#xfault{position:fixed;left:0;right:0;bottom:0;z-index:100000;max-height:45vh;overflow:auto;background:#7a1620;color:#fff;font:12px/1.4 -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;padding:8px 12px;border-top:2px solid #ff9aa5}
+#xfault pre{margin:4px 0 0;white-space:pre-wrap;word-break:break-word;font:11px/1.35 Menlo,Consolas,monospace;user-select:text}
+#xfaultHide{float:right;margin-left:8px;background:#fff;color:#7a1620;border:0;border-radius:6px;padding:2px 9px;font-weight:600}

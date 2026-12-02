@@ -1,0 +1,16 @@
+# Built by the build scripts from the source in this repository (run them to recreate)
+muse-indesign/Muse/
+muse-indesign/dist/
+muse-indesign/test/index.html
+muse-anywhere/Muse-extension/
+muse-anywhere/dist/
+muse-anywhere/test/index.html
+*.zip
+
+# Mac and editor clutter
+.DS_Store
+__pycache__/
+*.pyc
+
+# personal Claude Code settings
+.claude/settings.local.json

@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Muse Boards — mood board assistant",
+  "short_name": "Muse Boards",
+  "version": "0.1.0",
+  "description": "Muse sits beside Canva, PowerPoint for the web, Google Slides, Figma and other design tools: suggestions for your mood board that you copy and paste in.",
+  "minimum_chrome_version": "116",
+  "action": {
+    "default_title": "Open Muse Boards",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "background": { "service_worker": "sw.js" },
+  "permissions": ["sidePanel", "activeTab", "storage", "unlimitedStorage", "clipboardWrite"],
+  "optional_host_permissions": ["<all_urls>"]
+}

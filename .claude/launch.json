@@ -1,0 +1,41 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "muse",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5188",
+        "--directory",
+        "muse"
+      ],
+      "port": 5188
+    },
+    {
+      "name": "muse-plugin",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5190",
+        "--directory",
+        "muse-indesign"
+      ],
+      "port": 5190
+    },
+    {
+      "name": "muse-anywhere",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "5192",
+        "--directory",
+        "muse-anywhere"
+      ],
+      "port": 5192
+    }
+  ]
+}
